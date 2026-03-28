@@ -1,0 +1,69 @@
+version: '3.8'
+
+# Three services:
+#   api       - FastAPI churn prediction server (port 8000)
+#   streamlit - Interactive Streamlit UI (port 8501)
+#   mlflow    - Experiment tracking UI (port 5000)
+#
+# Usage:
+#   docker-compose up --build          # start all services
+#   docker-compose up api              # start only the API
+#   docker-compose down                # stop all services
+#   docker-compose logs -f api         # follow API logs
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: churn_api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount model artifacts so they persist between container restarts
+      # Train models on host, they'll be available inside the container
+      - ./outputs:/app/outputs
+      - ./config:/app/config
+      - ./mlruns:/app/mlruns
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    container_name: churn_streamlit
+    ports:
+      - "8501:8501"
+    environment:
+      # Streamlit will call the API service by its Docker network name
+      - API_URL=http://api:8000
+      - PYTHONPATH=/app
+    depends_on:
+      api:
+        condition: service_healthy   # wait for API to be healthy before starting
+    restart: unless-stopped
+
+  mlflow:
+    image: python:3.10-slim
+    container_name: churn_mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/mlruns
+    command: >
+      bash -c "pip install mlflow --quiet &&
+               mlflow server
+               --host 0.0.0.0
+               --port 5000
+               --backend-store-uri /mlruns
+               --default-artifact-root /mlruns"
+    restart: unless-stopped

@@ -1,0 +1,15 @@
+artifact_uri: /Users/priyanshisinha/Desktop/ClaudeProjects/Proj1/mlruns/837354301036942384/8428d0dfe1db4348b92a62915e9293ac/artifacts
+end_time: 1774700280200
+entry_point_name: ''
+experiment_id: '837354301036942384'
+lifecycle_stage: active
+run_id: 8428d0dfe1db4348b92a62915e9293ac
+run_name: logistic_regression_1774700272
+run_uuid: 8428d0dfe1db4348b92a62915e9293ac
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1774700272853
+status: 3
+tags: []
+user_id: priyanshisinha

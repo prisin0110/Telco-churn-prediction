@@ -1,0 +1,15 @@
+artifact_uri: /Users/priyanshisinha/Desktop/ClaudeProjects/Proj1/mlruns/837354301036942384/50700f4149fa4bd89af59c44fa394e22/artifacts
+end_time: 1774700300282
+entry_point_name: ''
+experiment_id: '837354301036942384'
+lifecycle_stage: active
+run_id: 50700f4149fa4bd89af59c44fa394e22
+run_name: random_forest_1774700280
+run_uuid: 50700f4149fa4bd89af59c44fa394e22
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1774700280206
+status: 3
+tags: []
+user_id: priyanshisinha

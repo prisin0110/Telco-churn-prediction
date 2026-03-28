@@ -1,0 +1,53 @@
+# Data — raw files can be large; use download.py to regenerate
+data/raw/
+data/processed/
+
+# Model artifacts — regenerate with train.py
+outputs/models/*.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.env/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+outputs/logs/
+
+# Environment
+.env
+.env.local
+
+# MLflow — keep mlruns for portfolio (shows experiment history)
+# mlruns/
+
+# Secrets
+*.pem
+*.key

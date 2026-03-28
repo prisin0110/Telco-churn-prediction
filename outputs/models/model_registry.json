@@ -1,0 +1,32 @@
+{
+  "logistic_regression": {
+    "path": "outputs/models/logistic_regression.joblib",
+    "cv_auc": 0.8509,
+    "best_params": {
+      "C": "10.0"
+    }
+  },
+  "random_forest": {
+    "path": "outputs/models/random_forest.joblib",
+    "cv_auc": 0.8467,
+    "best_params": {
+      "max_depth": "5",
+      "min_samples_split": "5",
+      "n_estimators": "200"
+    }
+  },
+  "xgboost": {
+    "path": "outputs/models/xgboost.joblib",
+    "cv_auc": 0.8506,
+    "best_params": {
+      "learning_rate": "0.05",
+      "max_depth": "3",
+      "n_estimators": "100"
+    }
+  },
+  "best_model": {
+    "name": "logistic_regression",
+    "path": "outputs/models/best_model.joblib",
+    "cv_auc": 0.8509
+  }
+}

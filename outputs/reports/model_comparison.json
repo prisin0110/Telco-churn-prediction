@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-03-28T17:48:29.729489",
+  "best_model": "logistic_regression",
+  "best_roc_auc": 0.8471,
+  "models": {
+    "logistic_regression": {
+      "model_name": "logistic_regression",
+      "roc_auc": 0.8471,
+      "pr_auc": 0.6632,
+      "accuracy": 0.7374,
+      "precision": 0.5034,
+      "recall": 0.7995,
+      "f1": 0.6178,
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "tn": 740,
+        "fp": 295,
+        "fn": 75,
+        "tp": 299
+      }
+    },
+    "random_forest": {
+      "model_name": "random_forest",
+      "roc_auc": 0.8469,
+      "pr_auc": 0.6605,
+      "accuracy": 0.7509,
+      "precision": 0.5199,
+      "recall": 0.8021,
+      "f1": 0.6309,
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "tn": 758,
+        "fp": 277,
+        "fn": 74,
+        "tp": 300
+      }
+    },
+    "xgboost": {
+      "model_name": "xgboost",
+      "roc_auc": 0.8467,
+      "pr_auc": 0.6605,
+      "accuracy": 0.7445,
+      "precision": 0.5117,
+      "recall": 0.8209,
+      "f1": 0.6304,
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "tn": 742,
+        "fp": 293,
+        "fn": 67,
+        "tp": 307
+      }
+    }
+  }
+}

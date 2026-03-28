@@ -1,0 +1,15 @@
+artifact_uri: /Users/priyanshisinha/Desktop/ClaudeProjects/Proj1/mlruns/837354301036942384/33666820bce84054b1f7c8af388004dd/artifacts
+end_time: 1774700303545
+entry_point_name: ''
+experiment_id: '837354301036942384'
+lifecycle_stage: active
+run_id: 33666820bce84054b1f7c8af388004dd
+run_name: xgboost_1774700300
+run_uuid: 33666820bce84054b1f7c8af388004dd
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1774700300287
+status: 3
+tags: []
+user_id: priyanshisinha
